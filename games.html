@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lasya Sri Prasad | Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@400;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* Game-specific styles, kept local to this page */
+  .pad-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    max-width: 320px;
+    margin: 24px 0;
+  }
+  .pad {
+    height: 90px;
+    border-radius: 8px;
+    border: 1px solid var(--border-glow);
+    cursor: pointer;
+    opacity: 0.55;
+    transition: opacity 0.15s, transform 0.1s;
+  }
+  .pad:active { transform: scale(0.96); }
+  .pad.lit { opacity: 1; box-shadow: 0 0 25px currentColor; }
+  #pad-0 { background: var(--lavender); color: var(--lavender); }
+  #pad-1 { background: var(--neon-cyan); color: var(--neon-cyan); }
+  #pad-2 { background: var(--neon-pink); color: var(--neon-pink); }
+  #pad-3 { background: #7dffb3; color: #7dffb3; }
+
+  .status-line {
+    font-family: var(--font-mono);
+    color: var(--neon-cyan);
+    min-height: 24px;
+  }
+
+  #reflex-box {
+    width: 100%;
+    height: 220px;
+    border: 1px dashed var(--border-glow);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    color: var(--text-dim);
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background 0.15s;
+  }
+  #reflex-box.go {
+    background: rgba(94,241,255,0.12);
+    color: var(--neon-cyan);
+    border-style: solid;
+    border-color: var(--neon-cyan);
+  }
+  #reflex-box.wait {
+    background: rgba(255,110,199,0.08);
+    border-color: var(--neon-pink);
+    color: var(--neon-pink);
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+
+<div class="modal-overlay" id="workshop-modal">
+  <div class="modal-box">
+    <button class="modal-close" id="modal-close-btn" aria-label="Close">&times;</button>
+    <span class="eyebrow">// system_notice</span>
+    <h3>Workshop Build</h3>
+    <p>This portfolio was created during a workshop hosted for <strong>V-TAPP 2026</strong>.</p>
+    <button class="btn cyan" id="modal-ok-btn">acknowledge()</button>
+  </div>
+</div>
+
+<nav>
+  <div class="logo">LASYA<span>_</span>SRI<span>_</span>PRASAD</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="games.html" class="active">Games</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+  <section>
+    <p class="eyebrow">// mini_games</p>
+    <h1>Break In, Legally</h1>
+    <p style="color:var(--text-dim); max-width:560px;">
+      Two quick browser games styled after the hacker aesthetic. Built with
+      plain JavaScript &mdash; view source any time to see how they work.
+    </p>
+  </section>
+
+  <section>
+    <h2>🔐 Hack the Firewall <span style="color:var(--text-dim); font-size:0.9rem;">(memory sequence)</span></h2>
+    <div class="card">
+      <p style="color:var(--text-dim); margin-top:0;">
+        Watch the sequence of nodes light up, then repeat it back in the same
+        order. Each round adds one more step.
+      </p>
+      <div class="pad-grid">
+        <div class="pad" id="pad-0"></div>
+        <div class="pad" id="pad-1"></div>
+        <div class="pad" id="pad-2"></div>
+        <div class="pad" id="pad-3"></div>
+      </div>
+      <p class="status-line" id="simon-status">Press start to begin the breach.</p>
+      <button class="btn" id="simon-start">start_breach()</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>⚡ Intrusion Reflex <span style="color:var(--text-dim); font-size:0.9rem;">(reaction time)</span></h2>
+    <div class="card">
+      <p style="color:var(--text-dim); margin-top:0;">
+        Wait for the panel to flash cyan, then click as fast as you can.
+        Clicking too early resets the attempt.
+      </p>
+      <div id="reflex-box">click_to_arm()</div>
+      <p class="status-line" id="reflex-status"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  &lt;/&gt; built by Lasya Sri Prasad &mdash; VIT-AP University
+</footer>
+
+<script>
+/* =========================================================
+   GAME 1: "Hack the Firewall" — a Simon-style memory game
+   ========================================================= */
+const pads = [
+  document.getElementById("pad-0"),
+  document.getElementById("pad-1"),
+  document.getElementById("pad-2"),
+  document.getElementById("pad-3")
+];
+const simonStatus = document.getElementById("simon-status");
+const simonStartBtn = document.getElementById("simon-start");
+
+let sequence = [];
+let playerStep = 0;
+let acceptingInput = false;
+
+function litUp(index) {
+  return new Promise(resolve => {
+    pads[index].classList.add("lit");
+    setTimeout(() => {
+      pads[index].classList.remove("lit");
+      resolve();
+    }, 400);
+  });
+}
+
+async function playSequence() {
+  acceptingInput = false;
+  simonStatus.textContent = "Watch the sequence...";
+  await new Promise(r => setTimeout(r, 500));
+  for (const step of sequence) {
+    await litUp(step);
+    await new Promise(r => setTimeout(r, 200));
+  }
+  playerStep = 0;
+  acceptingInput = true;
+  simonStatus.textContent = "Your turn — repeat the sequence.";
+}
+
+function nextRound() {
+  sequence.push(Math.floor(Math.random() * 4));
+  playSequence();
+}
+
+pads.forEach((pad, index) => {
+  pad.addEventListener("click", () => {
+    if (!acceptingInput) return;
+    litUp(index);
+
+    if (index === sequence[playerStep]) {
+      playerStep++;
+      if (playerStep === sequence.length) {
+        acceptingInput = false;
+        simonStatus.textContent = `Node breached! Round ${sequence.length} complete.`;
+        setTimeout(nextRound, 900);
+      }
+    } else {
+      acceptingInput = false;
+      simonStatus.textContent = `Intrusion detected — you reached round ${sequence.length}. Press start to retry.`;
+      sequence = [];
+    }
+  });
+});
+
+simonStartBtn.addEventListener("click", () => {
+  sequence = [];
+  nextRound();
+});
+
+/* =========================================================
+   GAME 2: "Intrusion Reflex" — a reaction time tester
+   ========================================================= */
+const reflexBox = document.getElementById("reflex-box");
+const reflexStatus = document.getElementById("reflex-status");
+
+let reflexState = "idle";   // idle | waiting | go
+let timeoutId = null;
+let startTime = 0;
+
+reflexBox.addEventListener("click", () => {
+  if (reflexState === "idle") {
+    // Arm the test: wait a random delay, then flash go
+    reflexState = "waiting";
+    reflexBox.textContent = "wait for it...";
+    reflexBox.className = "wait";
+    reflexStatus.textContent = "";
+
+    const delay = 1000 + Math.random() * 2500;
+    timeoutId = setTimeout(() => {
+      reflexState = "go";
+      reflexBox.textContent = "CLICK NOW";
+      reflexBox.className = "go";
+      startTime = performance.now();
+    }, delay);
+
+  } else if (reflexState === "waiting") {
+    // Clicked too early
+    clearTimeout(timeoutId);
+    reflexState = "idle";
+    reflexBox.textContent = "click_to_arm()";
+    reflexBox.className = "";
+    reflexStatus.textContent = "Too early — intrusion flagged. Try again.";
+
+  } else if (reflexState === "go") {
+    const reaction = Math.round(performance.now() - startTime);
+    reflexState = "idle";
+    reflexBox.textContent = "click_to_arm()";
+    reflexBox.className = "";
+    reflexStatus.textContent = `Reaction time: ${reaction} ms`;
+  }
+});
+
+// ----- Workshop credit popup -----
+const modal = document.getElementById("workshop-modal");
+function closeModal() { modal.classList.add("hidden"); }
+document.getElementById("modal-close-btn").addEventListener("click", closeModal);
+document.getElementById("modal-ok-btn").addEventListener("click", closeModal);
+modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lasya Sri Prasad | About</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@400;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg-glow"></div>
+
+<div class="modal-overlay" id="workshop-modal">
+  <div class="modal-box">
+    <button class="modal-close" id="modal-close-btn" aria-label="Close">&times;</button>
+    <span class="eyebrow">// system_notice</span>
+    <h3>Workshop Build</h3>
+    <p>This portfolio was created during a workshop hosted for <strong>V-TAPP 2026</strong>.</p>
+    <button class="btn cyan" id="modal-ok-btn">acknowledge()</button>
+  </div>
+</div>
+
+<nav>
+  <div class="logo">LASYA<span>_</span>SRI<span>_</span>PRASAD</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="games.html">Games</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+  <section>
+    <p class="eyebrow">// whoami</p>
+    <h1>About Me</h1>
+    <div class="card">
+      <p>
+        Hey, I'm <strong>Lasya Sri Prasad</strong> &mdash; a Computer Science
+        student specializing in <strong>Cyber Security</strong> at
+        <strong>VIT-AP University</strong>. My goal is to become a good
+        <strong>ethical hacker</strong>, learning how systems break so I can
+        help build ones that don't.
+      </p>
+      <p style="color:var(--text-dim);">
+        Outside of security research, you'll usually find me on the court or
+        board &mdash; cricket, badminton, and chess are my go-tos &mdash; or
+        browsing the latest clothes, shoes, and watches. I also game, watch
+        movies, and always have a book on the go.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">// interests.json</p>
+    <h2>What I'm Into</h2>
+    <div class="grid cols-2">
+      <div class="card">
+        <h3>🏏 Sports</h3>
+        <p style="color:var(--text-dim); margin:0;">Cricket &middot; Badminton &middot; Chess</p>
+      </div>
+      <div class="card">
+        <h3>👗 Style</h3>
+        <p style="color:var(--text-dim); margin:0;">Clothes &middot; Shoes &middot; Watches</p>
+      </div>
+      <div class="card">
+        <h3>🎮 Games</h3>
+        <p style="color:var(--text-dim); margin:0;">Free Fire &middot; Minecraft</p>
+      </div>
+      <div class="card">
+        <h3>🎬 Movies</h3>
+        <p style="color:var(--text-dim); margin:0;">Animal &middot; KGF</p>
+      </div>
+      <div class="card">
+        <h3>📚 Reading</h3>
+        <p style="color:var(--text-dim); margin:0;">Always got a book on the go</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">// skills.txt</p>
+    <h2>Currently Learning</h2>
+    <div class="card">
+      <p style="color:var(--text-dim); margin:0;">
+        This is a placeholder section &mdash; swap these in for your real
+        skills as you learn them (e.g. Networking, Linux, Python, Web
+        Security).
+      </p>
+      <div class="chip-row">
+        <span class="chip">Networking</span>
+        <span class="chip">Linux</span>
+        <span class="chip">Python</span>
+        <span class="chip">Web Security</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  &lt;/&gt; built by Lasya Sri Prasad &mdash; VIT-AP University
+</footer>
+
+<script>
+  const modal = document.getElementById("workshop-modal");
+  function closeModal() { modal.classList.add("hidden"); }
+  document.getElementById("modal-close-btn").addEventListener("click", closeModal);
+  document.getElementById("modal-ok-btn").addEventListener("click", closeModal);
+  modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lasya Sri Prasad | Contact</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@400;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  input, textarea {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    background: var(--bg-panel-2);
+    border: 1px solid var(--border-glow);
+    border-radius: 6px;
+    color: var(--text-main);
+    font-family: var(--font-body);
+    font-size: 1rem;
+  }
+  label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    margin-bottom: 6px;
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+
+<div class="modal-overlay" id="workshop-modal">
+  <div class="modal-box">
+    <button class="modal-close" id="modal-close-btn" aria-label="Close">&times;</button>
+    <span class="eyebrow">// system_notice</span>
+    <h3>Workshop Build</h3>
+    <p>This portfolio was created during a workshop hosted for <strong>V-TAPP 2026</strong>.</p>
+    <button class="btn cyan" id="modal-ok-btn">acknowledge()</button>
+  </div>
+</div>
+
+<nav>
+  <div class="logo">LASYA<span>_</span>SRI<span>_</span>PRASAD</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="games.html">Games</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+  <section>
+    <p class="eyebrow">// contact.send()</p>
+    <h1>Get In Touch</h1>
+    <p style="color:var(--text-dim); max-width:520px;">
+      This form is front-end only for now &mdash; it won't actually send
+      anything until it's connected to a backend or a service like Formspree.
+    </p>
+
+    <div class="card" style="max-width:480px;">
+      <form id="contact-form" onsubmit="return handleSubmit(event)">
+        <label for="name">Name</label>
+        <input type="text" id="name" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" required>
+
+        <label for="message">Message</label>
+        <textarea id="message" rows="5" required></textarea>
+
+        <button type="submit" class="btn cyan">send_message()</button>
+      </form>
+      <p class="status-line" id="form-status" style="font-family: var(--font-mono); color: var(--neon-cyan); margin-top:14px;"></p>
+    </div>
+
+    <div class="chip-row" style="margin-top:30px;">
+      <span class="chip">GitHub &mdash; add your link</span>
+      <span class="chip">LinkedIn &mdash; add your link</span>
+      <span class="chip">Instagram &mdash; add your link</span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  &lt;/&gt; built by Lasya Sri Prasad &mdash; VIT-AP University
+</footer>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    document.getElementById("form-status").textContent =
+      "> message queued (demo only — no backend connected yet)";
+    document.getElementById("contact-form").reset();
+    return false;
+  }
+
+  // ----- Workshop credit popup -----
+  const modal = document.getElementById("workshop-modal");
+  function closeModal() { modal.classList.add("hidden"); }
+  document.getElementById("modal-close-btn").addEventListener("click", closeModal);
+  document.getElementById("modal-ok-btn").addEventListener("click", closeModal);
+  modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+</script>
+
+</body>
+</html>

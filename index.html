@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lasya Sri Prasad | Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@400;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg-glow"></div>
+
+<div class="modal-overlay" id="workshop-modal">
+  <div class="modal-box">
+    <button class="modal-close" id="modal-close-btn" aria-label="Close">&times;</button>
+    <span class="eyebrow">// system_notice</span>
+    <h3>Workshop Build</h3>
+    <p>This portfolio was created during a workshop hosted for <strong>V-TAPP 2026</strong>.</p>
+    <button class="btn cyan" id="modal-ok-btn">acknowledge()</button>
+  </div>
+</div>
+
+<nav>
+  <div class="logo">LASYA<span>_</span>SRI<span>_</span>PRASAD</div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="games.html">Games</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+  <section class="hero">
+    <div class="terminal">
+      <div class="terminal-bar"><span></span><span></span><span></span></div>
+      <div id="terminal-output"></div>
+    </div>
+
+    <h1 class="hero-title glitch" data-text="LASYA SRI PRASAD">LASYA SRI PRASAD</h1>
+    <p class="eyebrow">CSE &mdash; CYBER SECURITY &nbsp;//&nbsp; VIT-AP UNIVERSITY</p>
+    <p style="max-width:520px; color:var(--text-dim);">
+      Student, gamer, and future ethical hacker &mdash; learning to break systems
+      responsibly so they can be built stronger.
+    </p>
+
+    <div class="chip-row">
+      <span class="chip">🏏 Cricket</span>
+      <span class="chip">🏸 Badminton</span>
+      <span class="chip">♟️ Chess</span>
+      <span class="chip">👗 Clothes</span>
+      <span class="chip">👟 Shoes</span>
+      <span class="chip">⌚ Watches</span>
+      <span class="chip">🎮 Free Fire</span>
+      <span class="chip">⛏️ Minecraft</span>
+      <span class="chip">📚 Reading</span>
+    </div>
+
+    <div style="margin-top:32px; display:flex; gap:16px;">
+      <a href="about.html" class="btn">whoami &rarr;</a>
+      <a href="games.html" class="btn cyan">play_games()</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  &lt;/&gt; built by Lasya Sri Prasad &mdash; VIT-AP University
+</footer>
+
+<script>
+  // ----- Terminal "boot sequence" typing effect -----
+  const lines = [
+    "> booting lasya_sri_prasad.exe ...",
+    "> loading profile [OK]",
+    "> role: CSE Cyber Security Student",
+    "> goal: Ethical Hacker",
+    "> access granted. welcome."
+  ];
+
+  const output = document.getElementById("terminal-output");
+  let lineIndex = 0;
+  let charIndex = 0;
+  let currentText = "";
+
+  function typeNextChar() {
+    if (lineIndex >= lines.length) {
+      output.innerHTML = currentText + '<span class="cursor">&nbsp;</span>';
+      return;
+    }
+    const line = lines[lineIndex];
+    if (charIndex < line.length) {
+      currentText += line[charIndex];
+      charIndex++;
+      output.innerHTML = currentText + '<span class="cursor">&nbsp;</span>';
+      setTimeout(typeNextChar, 28);
+    } else {
+      currentText += "\n";
+      lineIndex++;
+      charIndex = 0;
+      setTimeout(typeNextChar, 200);
+    }
+  }
+
+  typeNextChar();
+
+  // ----- Workshop credit popup -----
+  const modal = document.getElementById("workshop-modal");
+  function closeModal() { modal.classList.add("hidden"); }
+  document.getElementById("modal-close-btn").addEventListener("click", closeModal);
+  document.getElementById("modal-ok-btn").addEventListener("click", closeModal);
+  modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+</script>
+
+</body>
+</html>
